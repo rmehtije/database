@@ -1,0 +1,847 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "PersonalInformation": {
+      "title": "Personal information",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "title": "Full name",
+          "type": "string"
+        },
+        "callingName": {
+          "title": "Calling Name",
+          "type": "string"
+        },
+        "dateOfBirth": {
+          "title": "Date of birth",
+          "type": "string",
+          "format": "date"
+        },
+        "nationality": {
+          "title": "Nationality",
+          "type": "string",
+          "enum": [
+            "Afghan",
+            "Albanian",
+            "Algerian",
+            "Andorran",
+            "American",
+            "Argentine",
+            "Armenian",
+            "Australian",
+            "Austrian",
+            "Azerbaijani",
+            "Bahamian",
+            "Bahraini",
+            "Bangladeshi",
+            "Barbadian",
+            "Belarusian",
+            "Belgian",
+            "Belizean",
+            "Beninese",
+            "Bhutanese",
+            "Bolivian",
+            "Bosnian",
+            "Brazilian",
+            "Bruneian",
+            "Bulgarian",
+            "Burkinabé",
+            "Burundian",
+            "Cambodian",
+            "Cameroonian",
+            "Canadian",
+            "Chilean",
+            "Chinese",
+            "Colombian",
+            "Costa Rican",
+            "Croatian",
+            "Cuban",
+            "Cypriot",
+            "Czech",
+            "Danish",
+            "Dominican",
+            "Ecuadorian",
+            "Egyptian",
+            "El Salvadoran",
+            "Eritrean",
+            "Estonian",
+            "Ethiopian",
+            "Fijian",
+            "Finnish",
+            "French",
+            "Gabonese",
+            "Georgian",
+            "German",
+            "Ghanaian",
+            "Greek",
+            "Guatemalan",
+            "Guinean",
+            "Haitian",
+            "Honduran",
+            "Hungarian",
+            "Icelandic",
+            "Indian",
+            "Indonesian",
+            "Iranian",
+            "Iraqi",
+            "Irish",
+            "Israeli",
+            "Italian",
+            "Jamaican",
+            "Japanese",
+            "Jordanian",
+            "Kazakhstani",
+            "Kenyan",
+            "Kuwaiti",
+            "Latvian",
+            "Lebanese",
+            "Liberian",
+            "Libyan",
+            "Lithuanian",
+            "Luxembourgish",
+            "Malagasy",
+            "Malaysian",
+            "Malian",
+            "Maltese",
+            "Mauritanian",
+            "Mauritian",
+            "Mexican",
+            "Moldovan",
+            "Mongolian",
+            "Montenegrin",
+            "Moroccan",
+            "Mozambican",
+            "Namibian",
+            "Nepali",
+            "Dutch",
+            "New Zealander",
+            "Nicaraguan",
+            "Nigerian",
+            "North Korean",
+            "Norwegian",
+            "Omani",
+            "Pakistani",
+            "Panamanian",
+            "Papua New Guinean",
+            "Paraguayan",
+            "Peruvian",
+            "Filipino",
+            "Polish",
+            "Portuguese",
+            "Qatari",
+            "Romanian",
+            "Russian",
+            "Rwandan",
+            "Saudi",
+            "Senegalese",
+            "Serbian",
+            "Seychellois",
+            "Sierra Leonean",
+            "Singaporean",
+            "Slovak",
+            "Slovenian",
+            "Somali",
+            "South African",
+            "South Korean",
+            "Spanish",
+            "Sri Lankan",
+            "Sudanese",
+            "Surinamese",
+            "Swedish",
+            "Swiss",
+            "Syrian",
+            "Taiwanese",
+            "Tajik",
+            "Tanzanian",
+            "Thai",
+            "Togolese",
+            "Trinidadian",
+            "Tunisian",
+            "Turkish",
+            "Turkmen",
+            "Ugandan",
+            "Ukrainian",
+            "Emirati",
+            "British",
+            "Uruguayan",
+            "Uzbek",
+            "Vanuatuan",
+            "Venezuelan",
+            "Vietnamese",
+            "Yemeni",
+            "Zambian",
+            "Zimbabwean"
+          ]
+        },
+        "contactDetails": {
+          "title": "Contact details",
+          "$ref": "#/definitions/ContactDetails"
+        },
+        "homeAddress": {
+          "title": "Home address",
+          "type": "string"
+        },
+        "currentAddress": {
+          "title": "Current Address",
+          "type": "string"
+        },
+        "languages": {
+          "title": "Languages",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "English",
+              "Русский",
+              "Eesti",
+              "Suomi",
+              "Svenska",
+              "Română",
+              "Dansk",
+              "Italiano",
+              "Українська"
+            ]
+          }
+        },
+        "drivingLicense": {
+          "title": "Driving License",
+          "type": "boolean"
+        },
+        "glassesNeeded": {
+          "title": "Glasses needed",
+          "type": "boolean"
+        },
+        "passportValidDate": {
+          "title": "Passport valid date",
+          "type": "string",
+          "format": "date"
+        },
+        "emergencyContact": {
+          "title": "Emergency contact details",
+          "$ref": "#/definitions/ContactDetails"
+        },
+        "bankingInformation": {
+          "title": "Banking information",
+          "type": "string"
+        },
+        "attachments": {
+          "title": "Documents",
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "ContactDetails": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "title": "Email",
+          "type": "string"
+        },
+        "phone": {
+          "title": "Phone number",
+          "type": "string"
+        },
+        "whatsApp": {
+          "title": "WhatsApp",
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "RolesAndExperience": {
+      "type": "object",
+      "properties": {
+        "mainRole": {
+          "title": "Main role",
+          "type": "string"
+        },
+        "secondaryRole": {
+          "title": "Secondary role",
+          "type": "string"
+        },
+        "experience": {
+          "title": "Experience",
+          "type": "string"
+        },
+        "previousExperience": {
+          "title": "Previous experience",
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "Skills": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "scoring": {
+          "title": "Scoring",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "comments": {
+          "title": "Comments",
+          "type": ["string", "null"]
+        },
+        "references": {
+          "title": "References",
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "Certificates": {
+      "type": "object",
+      "properties": {
+        "issuer": {
+          "title": "Issuer",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "dateIssued": {
+          "title": "Date issued",
+          "type": "string",
+          "format": "date"
+        },
+        "validUntil": {
+          "title": "Valid until",
+          "type": "string",
+          "format": "date"
+        },
+        "issuingCountry": {
+          "title": "Issuing country",
+          "type": "string"
+        },
+        "attachments": {
+          "title": "Attachments",
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Availability": {
+      "title": "Availability",
+      "type": "object",
+      "properties": {
+        "currentStatus": {
+          "title": "Current status",
+          "type": "string"
+        },
+        "availableFromDate": {
+          "title": "Available from date",
+          "type": "string",
+          "format": "date"
+        },
+        "preferredShift": {
+          "title": "Preferred shift",
+          "type": "string"
+        },
+        "preferredCountries": {
+          "title": "Preferred Countries",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Afghanistan",
+              "Albania",
+              "Algeria",
+              "Andorra",
+              "Angola",
+              "Antigua and Barbuda",
+              "Argentina",
+              "Armenia",
+              "Australia",
+              "Austria",
+              "Azerbaijan",
+              "Bahamas",
+              "Bahrain",
+              "Bangladesh",
+              "Barbados",
+              "Belarus",
+              "Belgium",
+              "Belize",
+              "Benin",
+              "Bhutan",
+              "Bolivia",
+              "Bosnia and Herzegovina",
+              "Botswana",
+              "Brazil",
+              "Brunei",
+              "Bulgaria",
+              "Burkina Faso",
+              "Burundi",
+              "Cambodia",
+              "Cameroon",
+              "Canada",
+              "Cape Verde",
+              "Central African Republic",
+              "Chad",
+              "Chile",
+              "China",
+              "Colombia",
+              "Comoros",
+              "Congo",
+              "Costa Rica",
+              "Croatia",
+              "Cuba",
+              "Cyprus",
+              "Czech Republic",
+              "Denmark",
+              "Djibouti",
+              "Dominica",
+              "Dominican Republic",
+              "Ecuador",
+              "Egypt",
+              "El Salvador",
+              "Equatorial Guinea",
+              "Eritrea",
+              "Estonia",
+              "Eswatini",
+              "Ethiopia",
+              "Fiji",
+              "Finland",
+              "France",
+              "Gabon",
+              "Gambia",
+              "Georgia",
+              "Germany",
+              "Ghana",
+              "Greece",
+              "Grenada",
+              "Guatemala",
+              "Guinea",
+              "Guinea-Bissau",
+              "Guyana",
+              "Haiti",
+              "Holy See (Vatican City)",
+              "Honduras",
+              "Hungary",
+              "Iceland",
+              "India",
+              "Indonesia",
+              "Iran",
+              "Iraq",
+              "Ireland",
+              "Israel",
+              "Italy",
+              "Jamaica",
+              "Japan",
+              "Jordan",
+              "Kazakhstan",
+              "Kenya",
+              "Kiribati",
+              "Kuwait",
+              "Kyrgyzstan",
+              "Laos",
+              "Latvia",
+              "Lebanon",
+              "Lesotho",
+              "Liberia",
+              "Libya",
+              "Liechtenstein",
+              "Lithuania",
+              "Luxembourg",
+              "Madagascar",
+              "Malawi",
+              "Malaysia",
+              "Maldives",
+              "Mali",
+              "Malta",
+              "Marshall Islands",
+              "Mauritania",
+              "Mauritius",
+              "Mexico",
+              "Micronesia",
+              "Moldova",
+              "Monaco",
+              "Mongolia",
+              "Montenegro",
+              "Morocco",
+              "Mozambique",
+              "Myanmar",
+              "Namibia",
+              "Nauru",
+              "Nepal",
+              "Netherlands",
+              "New Zealand",
+              "Nicaragua",
+              "Niger",
+              "Nigeria",
+              "North Korea",
+              "North Macedonia",
+              "Norway",
+              "Oman",
+              "Pakistan",
+              "Palau",
+              "Palestine",
+              "Panama",
+              "Papua New Guinea",
+              "Paraguay",
+              "Peru",
+              "Philippines",
+              "Poland",
+              "Portugal",
+              "Qatar",
+              "Romania",
+              "Russia",
+              "Rwanda",
+              "Saint Kitts and Nevis",
+              "Saint Lucia",
+              "Saint Vincent and the Grenadines",
+              "Samoa",
+              "San Marino",
+              "Sao Tome and Principe",
+              "Saudi Arabia",
+              "Senegal",
+              "Serbia",
+              "Seychelles",
+              "Sierra Leone",
+              "Singapore",
+              "Slovakia",
+              "Slovenia",
+              "Solomon Islands",
+              "Somalia",
+              "South Africa",
+              "South Sudan",
+              "Spain",
+              "Sri Lanka",
+              "Sudan",
+              "Suriname",
+              "Sweden",
+              "Switzerland",
+              "Syria",
+              "Taiwan",
+              "Tajikistan",
+              "Tanzania",
+              "Thailand",
+              "Timor-Leste",
+              "Togo",
+              "Tonga",
+              "Trinidad and Tobago",
+              "Tunisia",
+              "Turkey",
+              "Turkmenistan",
+              "Tuvalu",
+              "Uganda",
+              "Ukraine",
+              "United Arab Emirates",
+              "United Kingdom",
+              "United States",
+              "Uruguay",
+              "Uzbekistan",
+              "Vanuatu",
+              "Venezuela",
+              "Vietnam",
+              "Yemen",
+              "Zambia",
+              "Zimbabwe"
+            ]
+          }
+        },
+        "travelReady": {
+          "title": "Travel ready",
+          "type": "boolean"
+        },
+        "currentSite": {
+          "title": "Current site",
+          "type": ["string", "null"]
+        },
+        "contractType": {
+          "title": "Contract type",
+          "type": ["string", "null"]
+        },
+        "capacity": {
+          "title": "Capacity",
+          "type": ["string", "null"]
+        },
+        "rotation": {
+          "title": "Rotation",
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "Assignments": {
+      "type": "object",
+      "properties": {
+        "current": {
+          "title": "Current",
+          "$ref": "#/definitions/AssignmentsData"
+        },
+        "previous": {
+          "title": "Previous",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AssignmentsData"
+          }
+        }
+      }
+    },
+    "AssignmentsData": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "title": "Role",
+          "type": ["string", "null"]
+        },
+        "fromDate": {
+          "title": "From date",
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "toDate": {
+          "title": "To date",
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "client": {
+          "title": "Client",
+          "type": ["string", "null"]
+        },
+        "billRate": {
+          "title": "Bill rate",
+          "type": ["number", "null"]
+        },
+        "costRate": {
+          "title": "Cost rate",
+          "type": ["number", "null"]
+        },
+        "internalValuation": {
+          "title": "Internal Valuation",
+          "type": ["string", "null"]
+        },
+        "scoring": {
+          "title": "Scoring",
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "comments": {
+          "title": "Comments",
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "Training": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": ["string", "null"]
+        },
+        "date": {
+          "title": "Date",
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "attachments": {
+          "title": "Attachments",
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "comments": {
+          "title": "Comments",
+          "type": ["string", "null"]
+        },
+        "followUp": {
+          "title": "Follow up",
+          "type": ["string", "null"],
+          "format": "date"
+        }
+      }
+    },
+    "HealthAndSafety": {
+      "title": "Health and safety",
+      "type": "object",
+      "properties": {
+        "incidentCount": {
+          "title": "Incident count",
+          "type": ["integer", "null"]
+        },
+        "nearMissCount": {
+          "title": "Near miss count",
+          "type": ["integer", "null"]
+        },
+        "errors": {
+          "title": "Errors",
+          "type": ["string", "null"]
+        },
+        "talkDate": {
+          "title": "Talk date",
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "notes": {
+          "title": "Notes",
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "Assets": {
+      "title": "Assets",
+      "type": "object",
+      "properties": {
+        "tools": {
+          "title": "Tools",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Tools"
+          }
+        },
+        "housing": {
+          "title": "Housing",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Housing"
+          }
+        },
+        "clothes": {
+          "title": "Clothes",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Clothes"
+          }
+        }
+      }
+    },
+    "Tools": {
+      "type": "object",
+      "properties": {
+        "list": {
+          "title": "List",
+          "type": "string"
+        },
+        "issuedDate": {
+          "title": "Issued date",
+          "type": "string",
+          "format": "date"
+        },
+        "returnDate": {
+          "title": "Return Date",
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "missingList": {
+          "title": "Missing list",
+          "type": ["string", "null"]
+        },
+        "calibrationDate": {
+          "title": "Calibration date",
+          "type": ["string", "null"],
+          "format": "date"
+        }
+      }
+    },
+    "Housing": {
+      "type": "object",
+      "properties": {
+        "fromUs": {
+          "title": "From us ?",
+          "type": "boolean"
+        },
+        "address": {
+          "title": "Address",
+          "type": "string"
+        },
+        "cost": {
+          "title": "Cost",
+          "type": "number"
+        },
+        "keysGivenDate": {
+          "title": "Keys given date",
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "keysRecievedDate": {
+          "title": "Keyd recieved date",
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "notes": {
+          "title": "Notes",
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "Clothes": {
+      "type": "object",
+      "properties": {
+        "list": {
+          "title": "List",
+          "type": "string",
+          "enum": ["Jacket", "Pants", "Shirt", "Helmet", "Shoes"]
+        },
+        "sizes": {
+          "title": "Sizes",
+          "type": "string"
+        },
+        "issuedAt": {
+          "title": "Issued at",
+          "type": "string",
+          "format": "date"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "properties": {
+    "personalInformation": {
+      "$ref": "#/definitions/PersonalInformation"
+    },
+    "rolesAndExperiences": {
+      "title": "Roles and experiences",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/RolesAndExperience"
+      }
+    },
+    "skills": {
+      "title": "Skills",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Skills"
+      }
+    },
+    "certificates": {
+      "title": "Certificates",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Certificates"
+      }
+    },
+    "availability": {
+      "$ref": "#/definitions/Availability"
+    },
+    "assignments": {
+      "title": "Assignments",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Assignments"
+      }
+    },
+    "training": {
+      "title": "Training",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Training"
+      }
+    },
+    "healthAndSafety": {
+      "$ref": "#/definitions/HealthAndSafety"
+    },
+    "assets": {
+      "$ref": "#/definitions/Assets"
+    }
+  }
+}

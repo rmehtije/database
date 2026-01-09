@@ -1,0 +1,545 @@
+{
+  "format": "dd.MM.yyyy",
+  "ui:order": [
+    "personalInformation",
+    "rolesAndExperiences",
+    "skills",
+    "certificates",
+    "availability",
+    "assignments",
+    "training",
+    "healthAndSafety",
+    "assets",
+    "*"
+  ],
+  "personalInformation": {
+    "fullName": {
+      "ui:options": {
+        "width": 33
+      }
+    },
+    "callingName": {
+      "ui:options": {
+        "width": 33
+      }
+    },
+    "attachments": {
+      "ui:widget": "FileWidget",
+      "ui:options": {
+        "accept": ".pdf,.jpg,.jpeg,.png"
+      }
+    },
+    "languages": {
+      "ui:widget": "MultiSelectWidget"
+    },
+    "dateOfBirth": {
+      "ui:widget": "DateWidget",
+      "ui:options": {
+        "disableFuture": true,
+        "width": 33
+      }
+    },
+    "passportValidDate": {
+      "ui:widget": "DateWidget",
+      "ui:options": {
+        "disablePast": true,
+        "width": 33
+      }
+    },
+    "nationality": {
+      "ui:widget": "SingleSelectSearchWidget",
+      "ui:options": {
+        "width": 33
+      }
+    },
+    "contactDetails": {
+      "ui:options": {
+        "width": 50
+      }
+    },
+    "emergencyContact": {
+      "ui:options": {
+        "width": 50
+      }
+    },
+    "homeAddress": {
+      "ui:options": {
+        "width": 50
+      }
+    },
+    "currentAddress": {
+      "ui:options": {
+        "width": 50
+      }
+    },
+    "drivingLicense": {
+      "ui:widget": "BooleanRadioWidget",
+      "ui:options": {
+        "width": 50
+      }
+    },
+    "glassesNeeded": {
+      "ui:widget": "BooleanRadioWidget",
+      "ui:options": {
+        "width": 50
+      }
+    },
+    "bankingInformation": {
+      "ui:options": {
+        "width": 33
+      }
+    },
+    "ui:order": [
+      "fullName",
+      "callingName",
+      "dateOfBirth",
+      "nationality",
+      "bankingInformation",
+      "passportValidDate",
+      "homeAddress",
+      "currentAddress",
+      "languages",
+      "drivingLicense",
+      "glassesNeeded",
+      "contactDetails",
+      "emergencyContact",
+      "attachments",
+      "*"
+    ]
+  },
+  "rolesAndExperiences": {
+    "ui:order": ["mainRole", "secondaryRole", "experience", "*"],
+    "items": {
+      "mainRole": {
+        "ui:options": {
+          "width": 33
+        }
+      },
+      "secondaryRole": {
+        "ui:options": {
+          "width": 33
+        }
+      },
+      "experience": {
+        "ui:options": {
+          "width": 33
+        }
+      },
+      "previousExperience": {
+        "ui:widget": "textarea"
+      }
+    }
+  },
+  "skills": {
+    "ui:order": ["Skills", "scoring", "Comments", "*"],
+    "items": {
+      "name": {
+        "ui:options": {
+          "width": 50
+        }
+      },
+      "scoring": {
+        "ui:widget": "RangeWidget",
+        "ui:options": {
+          "width": 50
+        }
+      },
+      "comments": {
+        "ui:widget": "textarea"
+      },
+      "references": {
+        "ui:widget": "textarea"
+      }
+    }
+  },
+  "certificates": {
+    "items": {
+      "issuer": {
+        "ui:options": {
+          "width": 33
+        }
+      },
+      "title": {
+        "ui:options": {
+          "width": 33
+        }
+      },
+      "issuingCountry": {
+        "ui:options": {
+          "width": 33
+        }
+      },
+      "dateIssued": {
+        "ui:widget": "DateWidget",
+        "ui:options": {
+          "width": 50
+        }
+      },
+      "validUntil": {
+        "ui:widget": "DateWidget",
+        "ui:options": {
+          "width": 50
+        }
+      },
+      "attachments": {
+        "ui:widget": "FileWidget",
+        "ui:options": {
+          "accept": ".pdf,.jpg,.jpeg,.png"
+        }
+      },
+      "ui:order": [
+        "issuer",
+        "title",
+        "issuingCountry",
+        "dateIssued",
+        "validUntil",
+        "*",
+        "Attachment"
+      ]
+    }
+  },
+  "availability": {
+    "currentStatus": {
+      "ui:options": {
+        "width": 33
+      }
+    },
+    "availableFromDate": {
+      "ui:widget": "DateWidget",
+      "ui:options": {
+        "width": 33
+      }
+    },
+    "preferredShift": {
+      "ui:options": {
+        "width": 33
+      }
+    },
+    "travelReady": {
+      "ui:widget": "BooleanRadioWidget",
+      "ui:options": {
+        "width": 33
+      }
+    },
+    "currentSite": {
+      "ui:options": {
+        "width": 33
+      }
+    },
+    "contractType": {
+      "ui:options": {
+        "width": 33
+      }
+    },
+    "capacity": {
+      "ui:options": {
+        "width": 33
+      }
+    },
+    "rotation": {
+      "ui:options": {
+        "width": 33
+      }
+    },
+    "preferredCountries": {
+      "items": {
+        "ui:widget": "SingleSelectSearchWidget"
+      }
+    },
+    "ui:order": [
+      "currentStatus",
+      "availableFromDate",
+      "preferredShift",
+      "preferredCountries",
+      "*"
+    ]
+  },
+  "assignments": {
+    "items": {
+      "current": {
+        "role": {
+          "ui:options": {
+            "width": 33
+          }
+        },
+        "fromDate": {
+          "ui:widget": "DateWidget",
+          "ui:options": {
+            "width": 33
+          }
+        },
+        "toDate": {
+          "ui:widget": "DateWidget",
+          "ui:options": {
+            "width": 33
+          }
+        },
+        "client": {
+          "ui:options": {
+            "width": 33
+          }
+        },
+        "billRate": {
+          "ui:options": {
+            "width": 33
+          }
+        },
+        "costRate": {
+          "ui:options": {
+            "width": 33
+          }
+        },
+        "internalValuation": {
+          "ui:options": {
+            "width": 33
+          }
+        },
+        "scoring": {
+          "ui:widget": "RangeWidget",
+          "ui:options": {
+            "width": 33
+          }
+        },
+        "comments": {
+          "ui:widget": "textarea"
+        },
+        "ui:order": [
+          "role",
+          "fromDate",
+          "toDate",
+          "client",
+          "billRate",
+          "costRate",
+          "internalValuation",
+          "scoring",
+          "comments",
+          "*"
+        ]
+      },
+
+      "previous": {
+        "items": {
+          "role": {
+            "ui:options": {
+              "width": 33
+            }
+          },
+          "fromDate": {
+            "ui:widget": "DateWidget",
+            "ui:options": {
+              "width": 33
+            }
+          },
+          "toDate": {
+            "ui:widget": "DateWidget",
+            "ui:options": {
+              "width": 33
+            }
+          },
+          "client": {
+            "ui:options": {
+              "width": 33
+            }
+          },
+          "billRate": {
+            "ui:options": {
+              "width": 33
+            }
+          },
+          "costRate": {
+            "ui:options": {
+              "width": 33
+            }
+          },
+          "internalValuation": {
+            "ui:options": {
+              "width": 33
+            }
+          },
+          "scoring": {
+            "ui:widget": "RangeWidget",
+            "ui:options": {
+              "width": 33
+            }
+          },
+          "comments": {
+            "ui:widget": "textarea"
+          },
+          "ui:order": [
+            "role",
+            "fromDate",
+            "toDate",
+            "client",
+            "billRate",
+            "costRate",
+            "internalValuation",
+            "scoring",
+            "comments",
+            "*"
+          ]
+        }
+      },
+      "ui:order": ["Current", "Previous", "*"]
+    }
+  },
+  "training": {
+    "items": {
+      "name": {
+        "ui:options": {
+          "width": 33
+        }
+      },
+      "date": {
+        "ui:widget": "DateWidget",
+        "ui:options": {
+          "width": 33
+        }
+      },
+      "followUp": {
+        "ui:widget": "DateWidget",
+        "ui:options": {
+          "width": 33
+        }
+      },
+      "attachments": {
+        "ui:widget": "FileWidget",
+        "ui:options": {
+          "accept": ".pdf,.jpg,.jpeg,.png"
+        }
+      },
+      "comments": {
+        "ui:widget": "textarea"
+      },
+      "ui:order": ["name", "date", "followUp", "*"]
+    }
+  },
+  "healthAndSafety": {
+    "incidentCount": {
+      "ui:options": {
+        "width": 33
+      }
+    },
+    "nearMissCount": {
+      "ui:options": {
+        "width": 33
+      }
+    },
+    "errors": {
+      "ui:options": {
+        "width": 33
+      }
+    },
+    "talkDate": {
+      "ui:widget": "DateWidget",
+      "ui:options": {
+        "width": 33
+      }
+    },
+    "notes": {
+      "ui:widget": "textarea"
+    }
+  },
+  "assets": {
+    "tools": {
+      "items": {
+        "list": {
+          "ui:widget": "textarea"
+        },
+        "issuedDate": {
+          "ui:widget": "DateWidget",
+          "ui:options": {
+            "width": 33
+          }
+        },
+        "returnDate": {
+          "ui:widget": "DateWidget",
+          "ui:options": {
+            "width": 33
+          }
+        },
+        "missingList": {
+          "ui:widget": "textarea"
+        },
+        "calibrationDate": {
+          "ui:widget": "DateWidget",
+          "ui:options": {
+            "width": 33
+          }
+        },
+        "ui:order": [
+          "list",
+          "issuedDate",
+          "returnDate",
+          "calibrationDate",
+          "missingList",
+          "*"
+        ]
+      }
+    },
+    "housing": {
+      "items": {
+        "fromUs": {
+          "ui:widget": "BooleanRadioWidget",
+          "ui:options": {
+            "width": 33
+          }
+        },
+        "address": {
+          "ui:options": {
+            "width": 66
+          }
+        },
+        "cost": {
+          "ui:options": {
+            "width": 33
+          }
+        },
+        "keysGivenDate": {
+          "ui:widget": "DateWidget",
+          "ui:options": {
+            "width": 33
+          }
+        },
+        "keysRecievedDate": {
+          "ui:widget": "DateWidget",
+          "ui:options": {
+            "width": 33
+          }
+        },
+        "notes": {
+          "ui:widget": "textarea"
+        },
+        "ui:order": [
+          "formUs",
+          "address",
+          "cost",
+          "keysGivenDate",
+          "keysRecievedDate",
+          "notes",
+          "*"
+        ]
+      }
+    },
+    "clothes": {
+      "items": {
+        "list": {
+          "ui:options": {
+            "width": 33
+          }
+        },
+        "sizes": {
+          "ui:options": {
+            "width": 33
+          }
+        },
+        "issuedAt": {
+          "ui:widget": "DateWidget",
+          "ui:options": {
+            "width": 33
+          }
+        }
+      },
+      "ui:order": ["list", "sizes", "*"]
+    }
+  }
+}

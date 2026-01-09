@@ -1,0 +1,249 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+generator jsonSchema {
+  provider = "prisma-client"
+  output   = "./generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String?
+  password  String
+  isAdmin   Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Worker {
+  id                    Int                  @id @default(autoincrement())
+  uuid                  String               @unique
+  personalInformation   PersonalInformation  @relation(fields: [personalInformationId], references: [id], onDelete: Cascade)
+  rolesAndExperiences   RolesAndExperience[] // Plural name for the relation
+  skills                Skills[] // Plural name for the relation
+  certificates          Certificates[] // Plural name for the relation
+  availability          Availability         @relation(fields: [availabilityId], references: [id], onDelete: Cascade)
+  assignments           Assignments[] // Plural name for the relation
+  training              Training[] // Plural name for the relation
+  healthAndSafety       HealthAndSafety      @relation(fields: [healthAndSafetyId], references: [id], onDelete: Cascade)
+  assets                Assets               @relation(fields: [assetsId], references: [id])
+  hr                    HR                   @relation(fields: [hrId], references: [id])
+  createdAt             DateTime             @default(now())
+  updatedAt             DateTime             @updatedAt
+  personalInformationId Int                  @unique // This should be unique for one-to-one
+  availabilityId        Int                  @unique // This should be unique for one-to-one
+  healthAndSafetyId     Int                  @unique // This should be unique for one-to-one
+  hrId                  Int                  @unique // This should be unique for one-to-one
+  assetsId              Int                  @unique // This should be unique for one-to-one
+}
+
+model PersonalInformation {
+  id                 Int            @id @default(autoincrement())
+  fullName           String
+  callingName        String
+  dateOfBirth        DateTime
+  nationality        String
+  contactDetails     ContactDetails @relation(name: "PrimaryContact", fields: [contactDetailsId], references: [id], onDelete: Cascade)
+  homeAddress        String
+  currentAddress     String
+  Languages          String[]
+  drivingLicense     Boolean
+  glassesNeeded      Boolean
+  passportValidDate  DateTime
+  emergencyContact   ContactDetails @relation(name: "EmergencyContact", fields: [emergencyContactId], references: [id], onDelete: Cascade)
+  bankingInformation String
+  attachments        String[] // Array of file paths or URLs
+  emergencyContactId Int            @unique // This should be unique for one-to-one
+  contactDetailsId   Int            @unique // This should be unique for one-to-one
+  worker             Worker? // One-to-one: one PersonalInformation belongs to one Worker
+}
+
+model ContactDetails {
+  id                    Int                  @id @default(autoincrement())
+  email                 String
+  phone                 String
+  whatsApp              String?
+  primaryPersonalInfo   PersonalInformation? @relation(name: "PrimaryContact")
+  emergencyPersonalInfo PersonalInformation? @relation(name: "EmergencyContact")
+}
+
+model RolesAndExperience {
+  id                 Int     @id @default(autoincrement())
+  mainRole           String
+  secondaryRole      String
+  experience         String
+  previousExperience String?
+  worker             Worker  @relation(fields: [workerId], references: [id], onDelete: Cascade)
+  workerId           Int // Not optional - required relationship
+}
+
+model Skills {
+  id         Int     @id @default(autoincrement())
+  name       String
+  scoring    String // e.g., 1-5 scale
+  comments   String?
+  references String?
+  worker     Worker  @relation(fields: [workerId], references: [id], onDelete: Cascade)
+  workerId   Int // Not optional - required relationship
+}
+
+model Certificates {
+  id             Int      @id @default(autoincrement())
+  issuer         String
+  title          String
+  dateIssued     DateTime
+  validUntil     DateTime
+  issuingCountry String
+  attachment     String // File path or URL to the certificate document
+  worker         Worker   @relation(fields: [workerId], references: [id], onDelete: Cascade)
+  workerId       Int // Not optional - required relationship
+}
+
+model Availability {
+  id                 Int      @id @default(autoincrement())
+  currentStatus      String // e.g., "Available", "Not Available"
+  availableFromDate  DateTime
+  preferredShift     String // e.g., "Morning", "Evening", "Night"
+  preferredCountries String[]
+  travelReady        YesNo
+  currentSite        String?
+  contractType       String?
+  capacity           String?
+  rotation           String?
+  worker             Worker?
+  workerId           Int // Not optional - required relationship
+}
+
+model Assignments {
+  id                  Int               @id @default(autoincrement())
+  current             AssignmentsData   @relation("CurrentAssignment", fields: [currentAssignmentId], references: [id], onDelete: Cascade)
+  previous            AssignmentsData[] @relation("PreviousAssignments")
+  worker              Worker            @relation(fields: [workerId], references: [id], onDelete: Cascade)
+  workerId            Int
+  currentAssignmentId Int               @unique // Current assignment should be unique
+}
+
+model AssignmentsData {
+  id                 Int           @id @default(autoincrement())
+  role               String?
+  fromDate           DateTime?
+  toDate             DateTime?
+  client             String?
+  billRate           Float?
+  costRate           Float?
+  internalValuation  String?
+  scoring            String?
+  comments           String?
+  assignmentCurrent  Assignments?  @relation("CurrentAssignment")
+  assignmentPrevious Assignments[] @relation("PreviousAssignments")
+}
+
+model Training {
+  id          Int       @id @default(autoincrement())
+  name        String?
+  date        DateTime?
+  attachments String? // File path or URL to training document
+  comments    String?
+  followUp    DateTime?
+  worker      Worker    @relation(fields: [workerId], references: [id], onDelete: Cascade)
+  workerId    Int // Not optional - required relationship
+}
+
+model HealthAndSafety {
+  id            Int       @id @default(autoincrement())
+  incidentCount Int?
+  nearMissCount Int?
+  errors        String?
+  talkDate      DateTime?
+  notes         String?
+  worker        Worker?
+}
+
+model Assets {
+  id        Int       @id @default(autoincrement())
+  tools     Tools?    @relation(fields: [toolsId], references: [id], onDelete: Cascade)
+  housing   Housing?  @relation(fields: [housingId], references: [id], onDelete: Cascade)
+  clothes   Clothes[]
+  housingId Int       @unique
+  toolsId   Int       @unique
+  worker    Worker?
+}
+
+model Tools {
+  id              Int       @id @default(autoincrement())
+  list            String
+  issuedDate      DateTime
+  returnDate      DateTime?
+  missingList     String?
+  calibrationDate DateTime?
+  assets          Assets?
+}
+
+model Housing {
+  id               Int       @id @default(autoincrement())
+  formUs           YesNo
+  address          String
+  cost             Float
+  keysGivenDate    DateTime?
+  keysRecievedDate DateTime?
+  notes            String?
+  assets           Assets?
+}
+
+model Clothes {
+  id        Int      @id @default(autoincrement())
+  list      String
+  sizes     String
+  issuedAt  DateTime
+  assets    Assets   @relation(fields: [clothesId], references: [id], onDelete: Cascade)
+  clothesId Int // Not optional - required relationship
+}
+
+model HR {
+  id          Int     @id @default(autoincrement())
+  salaryGross Float?
+  salaryNet   Float?
+  taxCode     String?
+  taxCountry  String?
+  worker      Worker?
+}
+
+enum YesNo {
+  Yes
+  No
+}
+
+/**
+ * Private data
+ */
+
+model WorkSites {
+  id                   Int      @id @default(autoincrement())
+  accountingId         String
+  name                 String
+  project              String
+  client               String
+  street               String
+  country              String
+  city                 String
+  zipCode              String
+  person               Person[] // Plural name for the relation
+  certificates         String?
+  badgeProcess         String?
+  languageRequirements String?
+  ppeRequirements      String?
+}
+
+model Person {
+  id        Int         @id @default(autoincrement())
+  name      String
+  role      String
+  workSites WorkSites[]
+  phone     String
+}

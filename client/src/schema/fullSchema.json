@@ -1,0 +1,903 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "User": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "email": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "password": {
+          "type": "string"
+        },
+        "isAdmin": {
+          "type": "boolean",
+          "default": false
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "Worker": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "uuid": {
+          "type": "string"
+        },
+        "personalInformation": {
+          "$ref": "#/definitions/PersonalInformation"
+        },
+        "rolesAndExperiences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/RolesAndExperience"
+          }
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Skills"
+          }
+        },
+        "certificates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Certificates"
+          }
+        },
+        "availability": {
+          "$ref": "#/definitions/Availability"
+        },
+        "assignments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Assignments"
+          }
+        },
+        "training": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Training"
+          }
+        },
+        "healthAndSafety": {
+          "$ref": "#/definitions/HealthAndSafety"
+        },
+        "assets": {
+          "$ref": "#/definitions/Assets"
+        },
+        "hr": {
+          "$ref": "#/definitions/HR"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "PersonalInformation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "fullName": {
+          "type": "string"
+        },
+        "callingName": {
+          "type": "string"
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "nationality": {
+          "type": "string"
+        },
+        "contactDetails": {
+          "$ref": "#/definitions/ContactDetails"
+        },
+        "homeAddress": {
+          "type": "string"
+        },
+        "currentAddress": {
+          "type": "string"
+        },
+        "Languages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "drivingLicense": {
+          "type": "boolean"
+        },
+        "glassesNeeded": {
+          "type": "boolean"
+        },
+        "passportValidDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "emergencyContact": {
+          "$ref": "#/definitions/ContactDetails"
+        },
+        "bankingInformation": {
+          "type": "string"
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "worker": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Worker"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "ContactDetails": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "email": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "whatsApp": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "primaryPersonalInfo": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/PersonalInformation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "emergencyPersonalInfo": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/PersonalInformation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "RolesAndExperience": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "mainRole": {
+          "type": "string"
+        },
+        "secondaryRole": {
+          "type": "string"
+        },
+        "experience": {
+          "type": "string"
+        },
+        "previousExperience": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "worker": {
+          "$ref": "#/definitions/Worker"
+        }
+      }
+    },
+    "Skills": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "scoring": {
+          "type": "string"
+        },
+        "comments": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "references": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "worker": {
+          "$ref": "#/definitions/Worker"
+        }
+      }
+    },
+    "Certificates": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "issuer": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "dateIssued": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "validUntil": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "issuingCountry": {
+          "type": "string"
+        },
+        "attachment": {
+          "type": "string"
+        },
+        "worker": {
+          "$ref": "#/definitions/Worker"
+        }
+      }
+    },
+    "Availability": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "currentStatus": {
+          "type": "string"
+        },
+        "availableFromDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "preferredShift": {
+          "type": "string"
+        },
+        "preferredCountries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "travelReady": {
+          "type": "string",
+          "enum": [
+            "Yes",
+            "No"
+          ]
+        },
+        "currentSite": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contractType": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "capacity": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rotation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "worker": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Worker"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "workerId": {
+          "type": "integer"
+        }
+      }
+    },
+    "Assignments": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "current": {
+          "$ref": "#/definitions/AssignmentsData"
+        },
+        "previous": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AssignmentsData"
+          }
+        },
+        "worker": {
+          "$ref": "#/definitions/Worker"
+        }
+      }
+    },
+    "AssignmentsData": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fromDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "toDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "client": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "billRate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "costRate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "internalValuation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scoring": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "comments": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "assignmentCurrent": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Assignments"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assignmentPrevious": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Assignments"
+          }
+        }
+      }
+    },
+    "Training": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "attachments": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "comments": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "followUp": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "worker": {
+          "$ref": "#/definitions/Worker"
+        }
+      }
+    },
+    "HealthAndSafety": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "incidentCount": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "nearMissCount": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "errors": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "talkDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "worker": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Worker"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Assets": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "tools": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Tools"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "housing": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Housing"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "clothes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Clothes"
+          }
+        },
+        "worker": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Worker"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Tools": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "list": {
+          "type": "string"
+        },
+        "issuedDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "returnDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "missingList": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "calibrationDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "assets": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Assets"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Housing": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "formUs": {
+          "type": "string",
+          "enum": [
+            "Yes",
+            "No"
+          ]
+        },
+        "address": {
+          "type": "string"
+        },
+        "cost": {
+          "type": "number"
+        },
+        "keysGivenDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "keysRecievedDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "assets": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Assets"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Clothes": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "list": {
+          "type": "string"
+        },
+        "sizes": {
+          "type": "string"
+        },
+        "issuedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "assets": {
+          "$ref": "#/definitions/Assets"
+        }
+      }
+    },
+    "HR": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "salaryGross": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "salaryNet": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "taxCode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "taxCountry": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "worker": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Worker"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "WorkSites": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "accountingId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "project": {
+          "type": "string"
+        },
+        "client": {
+          "type": "string"
+        },
+        "street": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "zipCode": {
+          "type": "string"
+        },
+        "person": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Person"
+          }
+        },
+        "certificates": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "badgeProcess": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "languageRequirements": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ppeRequirements": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "Person": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "workSites": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/WorkSites"
+          }
+        },
+        "phone": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "properties": {
+    "user": {
+      "$ref": "#/definitions/User"
+    },
+    "worker": {
+      "$ref": "#/definitions/Worker"
+    },
+    "personalInformation": {
+      "$ref": "#/definitions/PersonalInformation"
+    },
+    "contactDetails": {
+      "$ref": "#/definitions/ContactDetails"
+    },
+    "rolesAndExperience": {
+      "$ref": "#/definitions/RolesAndExperience"
+    },
+    "skills": {
+      "$ref": "#/definitions/Skills"
+    },
+    "certificates": {
+      "$ref": "#/definitions/Certificates"
+    },
+    "availability": {
+      "$ref": "#/definitions/Availability"
+    },
+    "assignments": {
+      "$ref": "#/definitions/Assignments"
+    },
+    "assignmentsData": {
+      "$ref": "#/definitions/AssignmentsData"
+    },
+    "training": {
+      "$ref": "#/definitions/Training"
+    },
+    "healthAndSafety": {
+      "$ref": "#/definitions/HealthAndSafety"
+    },
+    "assets": {
+      "$ref": "#/definitions/Assets"
+    },
+    "tools": {
+      "$ref": "#/definitions/Tools"
+    },
+    "housing": {
+      "$ref": "#/definitions/Housing"
+    },
+    "clothes": {
+      "$ref": "#/definitions/Clothes"
+    },
+    "hR": {
+      "$ref": "#/definitions/HR"
+    },
+    "workSites": {
+      "$ref": "#/definitions/WorkSites"
+    },
+    "person": {
+      "$ref": "#/definitions/Person"
+    }
+  }
+}

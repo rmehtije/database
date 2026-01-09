@@ -1,0 +1,36 @@
+/* Replace Glyphicons with Bootstrap Icons for rjsf bootstrap-4 theme */
+.glyphicon {
+  font-family: 'bootstrap-icons' !important;
+  font-style: normal;
+  font-weight: normal !important;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.glyphicon-remove:before {
+  content: "\f62a"; /* bi-x-circle */
+}
+
+.glyphicon-plus:before {
+  content: "\f4fe"; /* bi-plus-circle */
+}
+
+.glyphicon-arrow-up:before {
+  content: "\f148"; /* bi-arrow-up */
+}
+
+.glyphicon-arrow-down:before {
+  content: "\f128"; /* bi-arrow-down */
+}
+
+.glyphicon-ok:before {
+  content: "\f26a"; /* bi-check-circle */
+}
+
+.glyphicon-chevron-down:before {
+  content: "\f229"; /* bi-chevron-down */
+}
+
+.glyphicon-chevron-right:before {
+  content: "\f285"; /* bi-chevron-right */
+}
