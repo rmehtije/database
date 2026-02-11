@@ -1,4 +1,4 @@
-const apiBaseUrl = "http://localhost:3000";
+const apiBaseUrl = "http://localhost:3000/api";
 
 export async function upload(files) {
   const formData = new FormData();
@@ -64,23 +64,19 @@ export async function fetchWorkerByUUID(uuid) {
 
   return await response.json();
 }
-// export async function validateToken(userToken) {
-//   const tableId = 10;
 
-//   const response = await fetch(
-//     `${apiBaseUrl}/database/rows/table/${tableId}/?user_field_names=true`,
-//     {
-//       headers: {
-//         Authorization: `Token ${token}`,
-//       },
-//     }
-//   );
+export async function login({ email, password }) {
+  const response = await fetch(`${apiBaseUrl}/login`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ email, password }),
+  });
 
-//   console.log({ response });
-//   if (!response.ok) return false;
+  if (!response.ok) {
+    throw new Error("Login failed");
+  }
 
-//   const tokens = await response.json();
-
-//   console.log({ tokens });
-//   return res.json();
-// }
+  return await response.json();
+}
